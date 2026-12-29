@@ -1,0 +1,22 @@
+<div class="interview-card">
+    <h3>{{ interview().interview_type }}</h3>
+
+    <p>
+        Questions answered: {{ interview().answers.length}}
+    </p>
+
+    @for (answer of interview().answers; track $index) {
+        <div>
+            <h4>{{ answer.question }}</h4>
+            <p>{{ answer.response }}</p>
+
+            <p>
+                Grammar: {{ answer.evaluation.grammar }}
+            </p>
+
+            <button (click)="selectInterview()">
+                View details
+            </button>
+        </div>
+    }
+</div>

@@ -1,0 +1,37 @@
+<main>
+    <h1>Interview History</h1>
+
+    @if (loading()) {
+        <p>Loading interview story...</p>
+    }
+
+    @else if (error()) {
+        <p> {{ error() }} </p>
+        <button (click)="loadInterview()">
+            Retry
+        </button>
+    }
+
+    @else if (interviews().length === 0) {
+        <p>You haven't completed any interviews yet.</p>
+    }
+
+    @else {
+    <p>Total interviews: {{interviews().length}}</p>
+    @for (interview of interviews(); track $index) {
+        <app-interview-card
+            [interview]="interview"
+            (selected)="onInterviewSelected($event)"
+        />
+        }
+    }
+
+    @if (selectedInterview(); as interview) {
+        <app-interview-details
+            [interview]="interview"
+        />
+    }
+    @else {
+        <p>Select an interview to see its details</p>
+    }
+</main>
