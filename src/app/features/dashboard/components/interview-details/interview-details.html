@@ -6,22 +6,10 @@
             <h3>{{ answer.question }}</h3>
             <p> {{ answer.response }} </p>
 
-            <h4>Evaluation</h4>
-
-            <p> Grammar: {{ answer.evaluation.grammar }} </p>
-            <p> Vocabulary: {{ answer.evaluation.vocabulary }} </p>
-            <p> Clarity: {{ answer.evaluation.clarity }} </p>
-            <p> Fluency: {{ answer.evaluation.fluency }} </p>
-            <p> Relevance: {{ answer.evaluation.relevance }} </p>
-
-            <h4> Stregths: {{ answer.evaluation.strengths }} </h4>
-
-            @for (strength of answer.evaluation.strengths; track $index) {
-                <p> {{ strength }} </p>
-            }
-
-            <h4>Better answer</h4>
-            <p>{{ answer.evaluation.better_answer }}</p>
+            <app-answer-evaluation
+                [evaluation]="answer.evaluation"
+            />
+            
         </article>
     }
 </section>
