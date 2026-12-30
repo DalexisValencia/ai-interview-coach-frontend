@@ -1,21 +1,31 @@
 <section class="evaluation">
     <h3>AI Evaluation</h3>
-    
-    <div>
-        <p>Grammar: {{ evaluation().grammar }}/10</p>
-        <p>Vocabulary: {{ evaluation().vocabulary }}/10</p>
-        <p>Clarity: {{ evaluation().clarity }}/10</p>
-        <p>Fluency: {{ evaluation().fluency }}/10</p>
-        <p>Relevance: {{ evaluation().relevance }}/10</p>
-    </div>
 
-    <h4>Strengths</h4>
+        @if (evaluation(); as result) {
+        <div>
+            <p>Grammar: {{ result.grammar }}/10</p>
+            <p>Vocabulary: {{ result.vocabulary }}/10</p>
+            <p>Clarity: {{ result.clarity }}/10</p>
+            <p>Fluency: {{ result.fluency }}/10</p>
+            <p>Relevance: {{ result.relevance }}/10</p>
+        </div>
 
-    @for (strength of evaluation().strengths; track $index) {
+        <h4>Strengths</h4>
+
+        @for (strength of result.strengths; track $index) {
         <p> {{ strength }} </p>
+        }
+
+        <h4>Suggested answers</h4>
+
+        <p>{{ result.better_answer }}</p>
+
+        <h4>Areas for improvements</h4>
+        @for (improvement of result.improvements; track $index) {
+            <p>{{ improvement }}</p>
+        }
+
+        <h4>Better answer</h4>
+        <p>{{ result.better_answer }}</p>
     }
-
-    <h4>Suggested answers</h4>
-
-    <p>{{ evaluation().better_answers }}</p>
 </section>

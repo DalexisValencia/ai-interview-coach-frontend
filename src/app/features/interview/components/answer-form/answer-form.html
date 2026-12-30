@@ -1,0 +1,71 @@
+<form
+    [formGroup]="answerForm"
+    (ngSubmit)="onSubmit()"
+>
+    <label for="answer">
+        Your answer: 
+    </label>
+
+    <textarea
+        name="answer"
+        id="answer"
+        formControlName="answer"
+        placeholder="Type your answer here..."
+    >
+    </textarea>
+
+    @if (answerForm.controls.answer.pristine) {
+        <p>The answer input has a pristine state</p>
+    }
+
+    @if (
+        answerForm.controls.answer.hasError('required') && 
+        answerForm.controls.answer.touched
+    ) {
+        <div class="error-message">
+            @if (answerForm.controls.answer.hasError('required')) {
+                <p>An answer is required</p>
+            }
+
+            @if (answerForm.controls.answer.hasError('minlength')) {
+                <p>
+                    Your answer must contain at least 20 characters.
+                </p>
+            }
+        </div>
+    }
+
+    <button type="submit">
+        @if (loading()) {
+            Evaluating...
+        }
+        @else {
+            Submit answer
+        }
+    </button>
+
+    @if (error()) {
+        <p>{{ error() }}</p>
+    }
+
+    @if (evaluation(); as result) {
+        <section>
+            <h2>Your evaluation</h2>
+
+            <p>Grammar: {{ result.grammar }}</p>
+            <p>Vocabulary: {{ result.vocabulary }}</p>
+            <p>Clarity: {{ result.clarity }}</p>
+            <p>Fluency: {{ result.fluency }}</p>
+            <p>Relevance: {{ result.relevance }}</p>
+
+            <h3>Strengths</h3>
+
+            @for (strength of result.strengths; track $index) {
+                <p>{{ strength }}</p>
+            }
+
+            <h3>Suggested answer</h3>
+            <p>{{ result.better_answer }}</p>
+        </section>
+    }
+</form>

@@ -5,6 +5,7 @@ export interface Evaluation {
     fluency: number;
     relevance: number;
     strengths: string[];
+    improvements: string[],
     better_answer: string;
 } 
 
@@ -21,4 +22,9 @@ export interface Interview {
 
 export interface InterviewHistoryResponse  {
     sessions: Interview[];
-} 
+}
+
+export interface EvaluateAnswerRequest {
+    question: string;
+    response: string;
+}

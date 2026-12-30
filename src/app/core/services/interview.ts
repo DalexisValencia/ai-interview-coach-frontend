@@ -1,7 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { InterviewHistoryResponse } from '../../models/interviews.models';
+import {
+    EvaluateAnswerRequest,
+    Evaluation,
+    InterviewHistoryResponse
+} from '../../models/interviews.models';
 
 @Injectable({
     providedIn: 'root'
@@ -15,6 +19,15 @@ export class InterviewService {
         return this.http.get<InterviewHistoryResponse>
         (
             `${this.apiUrl}/history`
+        )
+    }
+
+    evaluateAnswer(
+        payload: EvaluateAnswerRequest
+    ): Observable<Evaluation> {
+        return this.http.post<Evaluation>(
+            `${this.apiUrl}/evaluate`,
+            payload
         )
     }
 }
