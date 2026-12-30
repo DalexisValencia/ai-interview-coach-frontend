@@ -6,12 +6,16 @@ import {
 
 import {
   FormBuilder,
-  ReactiveFormsModule,
   Validators, 
+  ReactiveFormsModule,
 } from '@angular/forms';
 
+import {
+  finalize
+} from 'rxjs';
+
 import { InterviewService } from '../../../../core/services/interview';
-import { EvaluateAnswerRequest, Evaluation } from '../../../../models/interviews.models';
+import { Evaluation } from '../../../../models/interviews.models';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
@@ -28,7 +32,10 @@ export class AnswerForm {
   error = signal<string | null>(null);
   evaluation = signal<Evaluation | null>(null);
 
-  answerForm = this.fb.group({
+  // it makes the controls non-nullable,
+  // so, our response is question: string and answer: string
+  answerForm = this.fb.nonNullable.group({
+    question: ['', Validators.required],
     answer: [
       '',
       [
@@ -48,14 +55,15 @@ export class AnswerForm {
     this.error.set(null);
     this.evaluation.set(null);
 
-    const payload: EvaluateAnswerRequest = {
-      question: "Explain dependency injection",
-      response: this.answerForm.controls.answer.value!
-    }
+    // This give us our form values as an object. Instead of manually creating
+    const payload = this.answerForm.getRawValue();
 
     this.interviewService.evaluateAnswer(payload)
     .pipe(
-      takeUntilDestroyed()
+      takeUntilDestroyed(),
+      // We use finalize to trigger actions 
+      // regardless of whether the request succeeds or fails
+      finalize(() => this.loading.set(false))
     )
     .subscribe({
       next: (response) => {
@@ -72,8 +80,7 @@ export class AnswerForm {
       }
     })
 
-    const formValue = this.answerForm.getRawValue();
-
-    console.log('Your submitted value is: ', formValue.answer)
+    // const formValue = this.answerForm.getRawValue();
+    // console.log('Your submitted value is: ', formValue.answer)
   }
 }

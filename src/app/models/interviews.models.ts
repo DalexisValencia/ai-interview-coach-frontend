@@ -26,5 +26,5 @@ export interface InterviewHistoryResponse  {
 
 export interface EvaluateAnswerRequest {
     question: string;
-    response: string;
+    answer: string;
 }

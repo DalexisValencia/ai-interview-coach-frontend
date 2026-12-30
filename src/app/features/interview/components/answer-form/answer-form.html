@@ -2,38 +2,47 @@
     [formGroup]="answerForm"
     (ngSubmit)="onSubmit()"
 >
-    <label for="answer">
-        Your answer: 
-    </label>
+    <div>
+        <label for="question"> Interview Question </label>
 
-    <textarea
-        name="answer"
-        id="answer"
-        formControlName="answer"
-        placeholder="Type your answer here..."
-    >
-    </textarea>
+        <input 
+            name="question"
+            id="question"
+            type="text"
+            formControlName="question"
+        />
 
-    @if (answerForm.controls.answer.pristine) {
-        <p>The answer input has a pristine state</p>
-    }
+        @if (answerForm.controls.question.invalid && answerForm.controls.question.touched) {
+            <p>Please enter a question.</p>
+        }
+    </div>
 
-    @if (
-        answerForm.controls.answer.hasError('required') && 
-        answerForm.controls.answer.touched
-    ) {
-        <div class="error-message">
-            @if (answerForm.controls.answer.hasError('required')) {
-                <p>An answer is required</p>
-            }
+    <div>
+        <label for="answer">Your answer</label>
+        <textarea
+            name="answer"
+            id="answer"
+            formControlName="answer"
+            placeholder="Type your answer here..."
+        >
+        </textarea>
+        @if (
+            answerForm.controls.answer.hasError('required') && 
+            answerForm.controls.answer.touched
+        ) {
+            <div class="error-message">
+                @if (answerForm.controls.answer.hasError('required')) {
+                    <p>An answer is required</p>
+                }
 
-            @if (answerForm.controls.answer.hasError('minlength')) {
-                <p>
-                    Your answer must contain at least 20 characters.
-                </p>
-            }
-        </div>
-    }
+                @if (answerForm.controls.answer.hasError('minlength')) {
+                    <p>
+                        Your answer must contain at least 20 characters.
+                    </p>
+                }
+            </div>
+        }
+    </div>
 
     <button type="submit">
         @if (loading()) {
@@ -43,6 +52,11 @@
             Submit answer
         }
     </button>
+    
+        @if (answerForm.controls.answer.pristine) {
+            <p>The answer input has a pristine state</p>
+        }
+    </form>
 
     @if (error()) {
         <p>{{ error() }}</p>
@@ -68,4 +82,3 @@
             <p>{{ result.better_answer }}</p>
         </section>
     }
-</form>
